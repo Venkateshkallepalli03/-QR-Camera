@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>QR Camera Demo</title>
+    <style>
+        body{
+            font-family: Arial;
+            text-align:center;
+            margin-top:40px;
+        }
+
+        video,canvas{
+            width:350px;
+            border:2px solid black;
+            border-radius:10px;
+        }
+
+        button{
+            margin-top:20px;
+            padding:12px 25px;
+            font-size:18px;
+            cursor:pointer;
+        }
+    </style>
+</head>
+
+<body>
+
+<h1>QR Camera Demo</h1>
+
+<video id="video" autoplay playsinline></video>
+
+<br>
+
+<button id="capture">Capture Photo</button>
+
+<br><br>
+
+<canvas id="canvas" style="display:none;"></canvas>
+
+<script>
+
+const video = document.getElementById("video");
+const canvas = document.getElementById("canvas");
+const button = document.getElementById("capture");
+
+navigator.mediaDevices.getUserMedia({
+    video:true
+})
+.then(stream=>{
+    video.srcObject = stream;
+})
+.catch(()=>{
+    alert("Camera Permission Denied");
+});
+
+button.onclick = ()=>{
+
+    canvas.width = video.videoWidth;
+    canvas.height = video.videoHeight;
+
+    const ctx = canvas.getContext("2d");
+
+    ctx.drawImage(video,0,0);
+
+    alert("Photo captured successfully!");
+
+};
+
+</script>
+
+</body>
+</html>
